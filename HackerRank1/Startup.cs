@@ -62,7 +62,7 @@ namespace LibraryService.WebAPI
             services.AddCors(options =>
             {
                 options.AddPolicy("DevCors", policy => 
-                    policy.WithOrigins("https://luminous-cupcake-bd29f4.netlify.app")
+                    policy.WithOrigins("https://serene-gnome-d63944.netlify.app")
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials()
@@ -98,7 +98,7 @@ namespace LibraryService.WebAPI
             {
                 app.UseDeveloperExceptionPage();
 
-
+            }
                 // Enable middleware to serve generated Swagger as a JSON endpoint.
                 app.UseSwagger();
 
@@ -107,7 +107,7 @@ namespace LibraryService.WebAPI
                 {
                     c.SwaggerEndpoint("/swagger/v1/swagger.json", "LibraryService API v1");
                 });
-            }
+            
 
 
 
