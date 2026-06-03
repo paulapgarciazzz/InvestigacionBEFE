@@ -59,7 +59,15 @@ namespace LibraryService.WebAPI
                         ClockSkew = TimeSpan.Zero
                     };
                 });
-
+            services.AddCors(options =>
+            {
+                options.AddPolicy("DevCors", policy => 
+                    policy.WithOrigins("https://luminous-cupcake-bd29f4.netlify.app")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials()
+                );
+            });
             // 4. Configurar Autorizacion
             services.AddAuthorization();
 
@@ -104,6 +112,8 @@ namespace LibraryService.WebAPI
 
 
             app.UseRouting();
+
+            app.UseCors("DevCors");
 
             // Agregar los metodos de Auth al Middleware Pipeline.
             app.UseAuthentication();
